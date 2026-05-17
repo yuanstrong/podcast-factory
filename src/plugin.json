@@ -1,0 +1,8 @@
+{
+  "name": "podcast-factory",
+  "version": "0.1.0",
+  "description": "Create knowledge podcast episodes from your documents.",
+  "author": {
+    "name": "Shiming Yuan"
+  }
+}

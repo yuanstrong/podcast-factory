@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(NO_PROXY=\"*\" no_proxy=\"*\" npm install dotenv --noproxy)"
+    ]
+  }
+}
