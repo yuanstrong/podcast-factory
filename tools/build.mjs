@@ -38,13 +38,13 @@ await step("copy src/skills/ -> dist/skills/", async () => {
 await step("bundle .mts scripts", async () => {
   const scripts = await collect(distSkills, /\.mts$/);
   for (const script of scripts) {
-    const outfile = script.replace(/\.mts$/, ".mjs");
+    const outfile = script.replace(/\.mts$/, ".cjs");
     await build({
       entryPoints: [script],
       outfile,
       bundle: true,
       platform: "node",
-      format: "esm",
+      format: "cjs",
       target: "node20",
       banner: { js: "#!/usr/bin/env node" },
     });
