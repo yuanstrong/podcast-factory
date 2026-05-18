@@ -1,3 +1,5 @@
+[![CI](https://github.com/yuanstrong/podcast-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/yuanstrong/podcast-factory/actions/workflows/ci.yml)
+
 # Podcast Factory
 
 A Claude Code plugin that turns knowledge base content into podcast episodes — outlines, transcripts, and AI-generated dialogue audio via ElevenLabs.
