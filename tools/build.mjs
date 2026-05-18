@@ -7,6 +7,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const srcSkills = join(root, "src", "skills");
 const distSkills = join(root, "dist", "skills");
+const srcCommands = join(root, "src", "commands");
+const distCommands = join(root, "dist", "commands");
+const srcPluginDir = join(root, "src", ".claude-plugin");
+const distPluginDir = join(root, "dist", ".claude-plugin");
 
 async function collect(dir, pattern, results = []) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -29,6 +33,14 @@ async function step(name, fn) {
 
 await step("clean dist/", async () => {
   await rm(join(root, "dist"), { recursive: true, force: true });
+});
+
+await step("copy src/.claude-plugin/ -> dist/.claude-plugin/", async () => {
+  await cp(srcPluginDir, distPluginDir, { recursive: true });
+});
+
+await step("copy src/commands/ -> dist/commands/", async () => {
+  await cp(srcCommands, distCommands, { recursive: true });
 });
 
 await step("copy src/skills/ -> dist/skills/", async () => {
